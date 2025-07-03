@@ -33,7 +33,7 @@ public class DriveMetal extends LinearOpMode {
     private double rotatePos = 0.67;
 
     private int liftPosUp = 3950;
-    private int liftPosMid = 1800;
+    private int liftPosMid = 1820;
     private int liftPosDown = 200;
     private boolean resetUsingEncoder = true;
 

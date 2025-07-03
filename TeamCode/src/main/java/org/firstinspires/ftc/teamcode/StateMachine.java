@@ -147,7 +147,7 @@ public class StateMachine extends LinearOpMode {
                     break;
                 case 42:
                     sleep(50);
-                    StartDrive(-23, driveSpeed);
+                    StartDrive(-27, driveSpeed);
                     runState = 43;
                     break;
                 //sleep to prevent lift from tearing itself apart
@@ -166,7 +166,7 @@ public class StateMachine extends LinearOpMode {
                             //turn to be in line with sample
                             case 0:
                                 sleep(50);
-                                StartTurning(-45, turnSpeed);
+                                StartTurning(-55, turnSpeed);
                                 loopState = 1;
                                 break;
                             case 1:
@@ -181,7 +181,7 @@ public class StateMachine extends LinearOpMode {
                             //drive towards sample and pick it up
                             case 10:
                                 sleep(50);
-                                StartDrive(-9, driveSpeed);
+                                StartDrive(-7, driveSpeed);
                                 loopState = 11;
                                 break;
                             case 11:
@@ -204,7 +204,7 @@ public class StateMachine extends LinearOpMode {
                                 loopState = 21;
                                 break;
                             case 21:
-                                StartDrive(10, driveSpeed);
+                                StartDrive(5, driveSpeed);
                                 loopState = 22;
                                 break;
                             case 22:
@@ -240,7 +240,7 @@ public class StateMachine extends LinearOpMode {
                             case 41:
                                 //wait for the lift to go up
                                 sleep(1800);
-                                StartDrive(30, 0.4);
+                                StartDrive(34, 0.4);
                                 Claw(true);
                                 loopState = 42;
                                 break;
@@ -298,7 +298,7 @@ public class StateMachine extends LinearOpMode {
                             break;
                         case 5:
                             sleep(50);
-                            StartTurning(-33, turnSpeed);
+                            StartTurning(-36, turnSpeed);
                             loopState = 6;
                             break;
                         case 6:
@@ -307,7 +307,7 @@ public class StateMachine extends LinearOpMode {
                         //move forward and pick up the third sample
                         case 10:
                             sleep(50);
-                            StartDrive(-3, driveSpeed);
+                            StartDrive(3, driveSpeed);
                             loopState = 11;
                             break;
                         case 11:
@@ -412,21 +412,22 @@ public class StateMachine extends LinearOpMode {
                             break;
                         case 64:
                             sleep(50);
-                            StartStrafe(10, 0.25);
+                            StartStrafe(170, 0.25);
                             loopState = 65;
                             break;
                         case 65:
-                            BrakeToStop(66, false);
+                            BrakeToStop(68, false);
                             break;
                         case 66:
                             sleep(50);
-                            StartDrive(-200, driveSpeed);
+                            StartDrive(-50, driveSpeed);
                             loopState = 67;
                             break;
                         case 67:
                             BrakeToStop(68, false);
                             break;
                         case 68:
+                            Swing(3, 0.4);
                             runState = 70;
                             break;
 
