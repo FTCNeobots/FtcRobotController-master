@@ -195,12 +195,12 @@ public class DriveMetal extends LinearOpMode {
         liftMotor.setPower(speed);
     }
     private void EncoderReset(){
-        if(gamepad2.left_trigger > 0) {
+        if(gamepad2.back) {
             liftMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
             liftMotor.setPower(-0.5);
             resetUsingEncoder = true;
         }
-        if(gamepad2.left_trigger == 0 && resetUsingEncoder){
+        if(!gamepad2.back && resetUsingEncoder){
             liftMotor.setPower(0);
             resetUsingEncoder = false;
             liftMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);

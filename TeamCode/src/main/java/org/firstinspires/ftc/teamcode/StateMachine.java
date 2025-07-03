@@ -166,7 +166,7 @@ public class StateMachine extends LinearOpMode {
                             //turn to be in line with sample
                             case 0:
                                 sleep(50);
-                                StartTurning(-55, turnSpeed);
+                                StartTurning(-54, turnSpeed);
                                 loopState = 1;
                                 break;
                             case 1:
@@ -181,7 +181,7 @@ public class StateMachine extends LinearOpMode {
                             //drive towards sample and pick it up
                             case 10:
                                 sleep(50);
-                                StartDrive(-6, driveSpeed);
+                                StartDrive(-8, driveSpeed);
                                 loopState = 11;
                                 break;
                             case 11:
@@ -204,7 +204,7 @@ public class StateMachine extends LinearOpMode {
                                 loopState = 21;
                                 break;
                             case 21:
-                                StartDrive(6, driveSpeed);
+                                StartDrive(8, driveSpeed);
                                 loopState = 22;
                                 break;
                             case 22:
@@ -298,7 +298,7 @@ public class StateMachine extends LinearOpMode {
                             break;
                         case 5:
                             sleep(50);
-                            StartTurning(-34, turnSpeed);
+                            StartTurning(-31, turnSpeed);
                             loopState = 6;
                             break;
                         case 6:
@@ -331,7 +331,7 @@ public class StateMachine extends LinearOpMode {
                             loopState = 21;
                             break;
                         case 21:
-                            StartTurning(-12, turnSpeed);
+                            StartTurning(-15, turnSpeed);
                             loopState = 22;
                             break;
                         case 22:
