@@ -153,7 +153,7 @@ public class DriveMetal extends LinearOpMode {
             //open
         }
         if (gamepad2.dpad_up) {
-            clawServo.setPosition(0.42);
+            clawServo.setPosition(0.38);
         }
         if(gamepad2.dpad_left && rotatePos < 1){
             rotatePos += 0.008;

@@ -36,11 +36,11 @@ public class SlowDelivery extends LinearOpMode {
     private double rotationRatio = 6.44;
     private int startBraking = (int)Math.round(0.3 * rotationRatio * countsPerRevolution);
 
-    private double deliverySpeed = 0.3;
+    private double deliverySpeed = 0.35;
 
 
     private int middlePosArm = -300;
-    private int bottomPosArm = -1150;
+    private int bottomPosArm = -1200;
     private int randomPosArm = -500;
     private long msForClaw = 400;
 
@@ -135,7 +135,7 @@ public class SlowDelivery extends LinearOpMode {
                 case 40:
                     //wait for the lift to go up
                     sleep(100);
-                    StartDrive(45, deliverySpeed);
+                    StartDrive(40, deliverySpeed);
                     runState = 41;
                     break;
                 case 41:
@@ -146,7 +146,7 @@ public class SlowDelivery extends LinearOpMode {
                     break;
                 case 42:
                     sleep(50);
-                    StartDrive(-31, driveSpeed);
+                    StartDrive(-26, driveSpeed);
                     runState = 43;
                     break;
                 //sleep to prevent lift from tearing itself apart
@@ -187,7 +187,7 @@ public class SlowDelivery extends LinearOpMode {
                                 BrakeToStop(12, false);
                                 break;
                             case 12:
-                                Swing(2, swingSpeed);
+                                Swing(2, 1);
                                 loopState = 13;
                                 break;
                             case 13:
@@ -199,7 +199,7 @@ public class SlowDelivery extends LinearOpMode {
                             case 20:
                                 sleep(msForClaw);
                                 rotateServo.setPosition(0.67);
-                                Swing(0, 0.3);
+                                Swing(0, swingSpeed);
                                 loopState = 21;
                                 break;
                             case 21:
@@ -313,7 +313,7 @@ public class SlowDelivery extends LinearOpMode {
                             BrakeToStop(12, false);
                             break;
                         case 12:
-                            Swing(2, swingSpeed);
+                            Swing(2, 1);
                             rotateServo.setPosition(0.3);
                             loopState = 13;
                             break;
@@ -326,7 +326,7 @@ public class SlowDelivery extends LinearOpMode {
                         case 20:
                             sleep(msForClaw);
                             rotateServo.setPosition(0.67);
-                            Swing(0, driveSpeed);
+                            Swing(0, swingSpeed);
                             loopState = 21;
                             break;
                         case 21:
@@ -338,7 +338,7 @@ public class SlowDelivery extends LinearOpMode {
                             break;
                         case 23:
                             sleep(50);
-                            StartDrive(10, driveSpeed);
+                            StartDrive(7, driveSpeed);
                             loopState =24;
                             break;
                         case 24:
