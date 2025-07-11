@@ -21,6 +21,7 @@ public class SlowDelivery extends LinearOpMode {
     private Servo clawServo;
     private Servo rotateServo;
 
+
     double countsPerRevolution = 28 * 15;
     double cmPerRevolution = 31;
     double ticksPerCm = countsPerRevolution / cmPerRevolution;
@@ -37,6 +38,7 @@ public class SlowDelivery extends LinearOpMode {
     private int startBraking = (int)Math.round(0.3 * rotationRatio * countsPerRevolution);
 
     private double deliverySpeed = 0.35;
+    private double uoSpeed = 0.5;
 
 
     private int middlePosArm = -300;
@@ -165,7 +167,7 @@ public class SlowDelivery extends LinearOpMode {
                             //turn to be in line with sample
                             case 0:
                                 sleep(50);
-                                StartTurning(-54, turnSpeed);
+                                StartTurning(-51, turnSpeed);
                                 loopState = 1;
                                 break;
                             case 1:
@@ -199,7 +201,7 @@ public class SlowDelivery extends LinearOpMode {
                             case 20:
                                 sleep(msForClaw);
                                 rotateServo.setPosition(0.67);
-                                Swing(0, swingSpeed);
+                                Swing(0, uoSpeed);
                                 loopState = 21;
                                 break;
                             case 21:
@@ -297,7 +299,7 @@ public class SlowDelivery extends LinearOpMode {
                             break;
                         case 5:
                             sleep(50);
-                            StartTurning(-31, turnSpeed);
+                            StartTurning(-35, turnSpeed);
                             loopState = 6;
                             break;
                         case 6:
@@ -306,7 +308,7 @@ public class SlowDelivery extends LinearOpMode {
                         //move forward and pick up the third sample
                         case 10:
                             sleep(50);
-                            StartDrive(0, driveSpeed);
+                            StartDrive(1, driveSpeed);
                             loopState = 11;
                             break;
                         case 11:
@@ -318,7 +320,7 @@ public class SlowDelivery extends LinearOpMode {
                             loopState = 13;
                             break;
                         case 13:
-                            sleep(800);
+                            sleep(1100);
                             Claw(false);
                             loopState = 20;
                             break;
@@ -326,7 +328,7 @@ public class SlowDelivery extends LinearOpMode {
                         case 20:
                             sleep(msForClaw);
                             rotateServo.setPosition(0.67);
-                            Swing(0, swingSpeed);
+                            Swing(0, uoSpeed);
                             loopState = 21;
                             break;
                         case 21:
@@ -338,7 +340,7 @@ public class SlowDelivery extends LinearOpMode {
                             break;
                         case 23:
                             sleep(50);
-                            StartDrive(7, driveSpeed);
+                            StartDrive(8, driveSpeed);
                             loopState =24;
                             break;
                         case 24:
@@ -408,7 +410,7 @@ public class SlowDelivery extends LinearOpMode {
                             BrakeToStop(64, false);
                             break;
                         case 64:
-                            StartStrafe(200, 1);
+                            StartStrafe(230, 1);
                             loopState = 65;
                             break;
                         case 65:
@@ -610,7 +612,7 @@ public class SlowDelivery extends LinearOpMode {
         if (trueForOpen) {
             clawServo.setPosition(0.70);
         }else{
-            clawServo.setPosition(0.38);
+            clawServo.setPosition(0.36);
         }
 
     }

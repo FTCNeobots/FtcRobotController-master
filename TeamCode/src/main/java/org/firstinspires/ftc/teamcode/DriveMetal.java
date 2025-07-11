@@ -28,7 +28,7 @@ public class DriveMetal extends LinearOpMode {
     private double botHeading;
     private double turnSpeed = 2;
 
-    private double swingSpeed = 0.75;
+    private double swingSpeed = 0.9;
     private double liftSpeed = 1;
     private double rotatePos = 0.67;
 
@@ -153,7 +153,7 @@ public class DriveMetal extends LinearOpMode {
             //open
         }
         if (gamepad2.dpad_up) {
-            clawServo.setPosition(0.38);
+            clawServo.setPosition(0.36);
         }
         if(gamepad2.dpad_left && rotatePos < 1){
             rotatePos += 0.008;
