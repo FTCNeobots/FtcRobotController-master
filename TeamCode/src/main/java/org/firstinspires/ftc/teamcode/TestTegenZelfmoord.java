@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
-
+//dit moet @disabled
 @TeleOp(name = "TestTegenZelfmoord")
 public class TestTegenZelfmoord extends LinearOpMode {
     private DcMotor leftFrontDrive;
