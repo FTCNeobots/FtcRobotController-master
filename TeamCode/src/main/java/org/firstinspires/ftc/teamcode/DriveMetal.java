@@ -32,9 +32,9 @@ public class DriveMetal extends LinearOpMode {
     private double liftSpeed = 1;
     private double rotatePos = 0.67;
 
-    private int liftPosUp = 3950;
-    private int liftPosMid = 1800;
-    private int liftPosDown = 200;
+    private int liftPosUp = 5000;
+    private int liftPosMid = 2600;
+    private int liftPosDown = 350;
     private boolean resetUsingEncoder = true;
 
     @Override
@@ -116,7 +116,7 @@ public class DriveMetal extends LinearOpMode {
     }
 
     private void SpeedControl() {
-        if (gamepad1.right_bumper) {
+        if (gamepad1.left_trigger > 0) {
             maxSpeed = 1;
             turnSpeed = 1;
         }else if(gamepad1.left_bumper){
@@ -132,36 +132,36 @@ public class DriveMetal extends LinearOpMode {
 
     //bakje spinnen met motor is triggers, arm swing is bumpers, arm uitschuiven is a en b, bakje kantelen met servo is dpad up en down
     public void ArmControl() {
-        if (gamepad2.a) {
+        if (gamepad1.a) {
             swingMotor.setPower(-swingSpeed);
         }
-        if (gamepad2.b) {
+        if (gamepad1.b) {
             swingMotor.setPower(swingSpeed);
         }
-        if (gamepad2.left_bumper){
+        if (gamepad1.right_trigger > 0){
             Lift(0, 1);
         }
-        if (gamepad2.right_bumper){
+        if (gamepad1.right_bumper){
             Lift(2 ,1);
         }
-        if(gamepad2.right_trigger > 0){
+        /*if(gamepad1.y){
             Lift(1, 1);
-        }
+        }*/
         //dicht
-        if (gamepad2.dpad_down) {
+        if (gamepad1.dpad_down) {
             clawServo.setPosition(0.70);
             //open
         }
-        if (gamepad2.dpad_up) {
+        if (gamepad1.dpad_up) {
             clawServo.setPosition(0.42);
         }
-        if(gamepad2.dpad_left && rotatePos < 1){
+        if(gamepad1.dpad_left && rotatePos < 1){
             rotatePos += 0.008;
         }
-        if(gamepad2.dpad_right && rotatePos > 0){
+        if(gamepad1.dpad_right && rotatePos > 0){
             rotatePos -= 0.008;
         }
-        if(gamepad2.y){
+        if(gamepad1.y){
             rotatePos = 0.67;
         }
         rotateServo.setPosition(rotatePos);
@@ -195,12 +195,12 @@ public class DriveMetal extends LinearOpMode {
         liftMotor.setPower(speed);
     }
     private void EncoderReset(){
-        if(gamepad2.left_trigger > 0) {
+        if(gamepad1.x) {
             liftMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
             liftMotor.setPower(-0.5);
             resetUsingEncoder = true;
         }
-        if(gamepad2.left_trigger == 0 && resetUsingEncoder){
+        if(!gamepad1.x&& resetUsingEncoder){
             liftMotor.setPower(0);
             resetUsingEncoder = false;
             liftMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
