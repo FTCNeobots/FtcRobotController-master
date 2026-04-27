@@ -30,11 +30,11 @@ public class DriveMetal extends LinearOpMode {
 
     private double swingSpeed = 0.75;
     private double liftSpeed = 1;
-    private double rotatePos = 0.67;
+    private double rotatePos = 0.6Some;
 
     private int liftPosUp = 5000;
     private int liftPosMid = 2600;
-    private int liftPosDown = 350;
+    private int liftPosDown = 250;
     private boolean resetUsingEncoder = true;
 
     @Override
@@ -162,7 +162,7 @@ public class DriveMetal extends LinearOpMode {
             rotatePos -= 0.008;
         }
         if(gamepad1.y){
-            rotatePos = 0.67;
+            rotatePos = 0.60;
         }
         rotateServo.setPosition(rotatePos);
 
